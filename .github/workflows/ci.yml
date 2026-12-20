@@ -19,7 +19,7 @@ jobs:
       - name: Run container
         run: docker run -d --name fastapi-test -p 8000:8000 fastapi-service:ci
 
-- name: Verify endpoints
+      - name: Verify endpoints
     run: |
       for i in $(seq 1 15); do
         if curl -sf http://127.0.0.1:8000/health; then
