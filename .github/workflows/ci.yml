@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t fastapi-service:ci .
+
+      - name: Run container
+        run: docker run -d --name fastapi-test -p 8000:8000 fastapi-service:ci
+
+      - name: Verify endpoints
+        run: |
+          curl --fail --retry 5 --retry-delay 2 --retry-connrefused http://127.0.0.1:8000/health
+          curl --fail http://127.0.0.1:8000/
+
+      - name: Stop and remove container
+        if: always()
+        run: docker rm -f fastapi-test || true

@@ -1,0 +1,13 @@
+.git
+.github
+.gitignore
+.env
+.env.*
+__pycache__
+*.pyc
+.venv
+venv
+.pytest_cache
+.vscode
+.idea
+README.md
